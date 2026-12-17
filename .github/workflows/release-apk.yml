@@ -11,7 +11,9 @@ permissions:
 env:
   # SHA-256 of the Vedaus signing certificate. An update installs over the
   # app only when every release is signed with this same key.
-  EXPECTED_CERT_SHA256: 685602f62781a6f4167623dbc8794362c9e1886bc0350da644fee9512c2e408b
+  # Releases up to 1.4.7 were signed with a debug key (6856...408b) that was
+  # lost; from 1.4.8 on this is the permanent key the authors keep.
+  EXPECTED_CERT_SHA256: e2bc153dccaf80d4517ce1a2e2b9aac49438424ba43d34fd2d8b5bde0c44c06b
 jobs:
   release:
     runs-on: ubuntu-latest
